@@ -6,18 +6,20 @@ This project predicts which telecom customers are likely to cancel their service
 We use the **Telco Customer Churn** dataset from Kaggle and apply **data preprocessing, exploratory data analysis (EDA), feature engineering, and machine learning modeling** to build an accurate churn prediction system.
 
 **Upcoming Features**:
-- **What-If Simulator**: An interactive feature that lets users change customer attributes (e.g., contract type, monthly charges) to see how churn probability changes.
 - **Deployment**: The final model and simulator will be deployed as an interactive **Streamlit app**.
 
 ---
 
 ##  Repository Structure
 ```bash
-├── Customer_Churn.ipynb # Main notebook with data processing, EDA, and model building
-├── pipeline_rf.joblib # Saved Random Forest pipeline for predictions
-├── preprocessor.joblib # Saved pipeline for preprocessing the data
-├── README.md # Project documentation
-└── Data.csv # Dataset
+├── Customer_Churn.ipynb      # Main notebook with data processing, EDA, and model building
+├── pipeline_rf.joblib         # Saved Random Forest pipeline for predictions
+├── preprocessor.joblib        # Saved pipeline for preprocessing the data
+├── FeatureEngineering.py      # Custom class for adding engineered features
+├── app.py                     # Streamlit app with What-If Simulator
+├── README.md                  # Project documentation
+└── Data.csv                   # Dataset
+
 ```
 
 ---
@@ -53,6 +55,40 @@ We use the **Telco Customer Churn** dataset from Kaggle and apply **data preproc
 
 ---
 
+## What-If Simulator
+
+**File:** `app.py`  
+
+The **What-If Simulator** allows users to interactively explore how changes in customer attributes affect churn probability.
+
+### Features
+
+- **Select key customer attributes:**
+  - **Contract type** — Dropdown
+  - **Monthly charges** — Slider
+  - **Tenure** — Slider
+  - **Payment method** — Dropdown
+  - **Services subscribed** — Checkboxes
+
+- **View churn probability:**
+  - See predicted churn probability **before** and **after** a hypothetical change.
+
+### Example Scenario
+Switching from a **month-to-month contract** to a **1-year contract** reduces churn probability from **65% → 20%**.
+
+### Technical Notes
+- The simulator uses the saved pipeline **`pipeline_rf.joblib`** to ensure that:
+  - Feature preprocessing is consistent with training.
+  - Predictions are generated with the exact model used during development.
+
+---
+
 ## Upcoming Work
-- Implement **What-If Simulator** in Streamlit to allow interactive churn prediction scenarios.
 - Deploy the final model & simulator to **Streamlit Cloud** or **Render**.
+
+___
+
+## How to Run the What-If Simulator
+```bash
+streamlit run app.py
+```
